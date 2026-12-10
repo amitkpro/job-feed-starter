@@ -5,5 +5,5 @@
 **Hardened:** `min_years` matches "fresher"/"intern" as whole words (not "International"), reads months and decimals ("6 months" = 0.5).
 **Added:** `search(jobs, city, role_contains, fresher_only)` + `GET /jobs?city=Pune&q=analyst` on standard-library `http.server`.
 **Added:** 66 edge-case tests (`tests/test_edge_cases.py`, `tests/test_server.py`); original `tests/test_feed.py` untouched.
-**Changed:** `load()` resolves `data/jobs.json` relative to the package; the server reads `HOST`/`PORT` from env for deployment.
+**Deploy:** Railway via `main.py` (binds `0.0.0.0:$PORT`); `load()` resolves `data/jobs.json` relative to the package.
 **Threw away:** the frozen dev `requirements.txt` (only `pytest` is needed) and committed `__pycache__` files (now in `.gitignore`).

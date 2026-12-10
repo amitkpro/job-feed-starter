@@ -36,10 +36,11 @@ def create_handler(jobs=None):
 
 def serve(host=None, port=None):
     """Serve the job search endpoint until interrupted."""
-    host = host or os.environ.get("HOST", "127.0.0.1")
+    # A host-provided PORT (Railway, Render...) means we must listen on all interfaces.
+    host = host or os.environ.get("HOST") or ("0.0.0.0" if "PORT" in os.environ else "127.0.0.1")
     port = int(port or os.environ.get("PORT", 8000))
     server = HTTPServer((host, port), create_handler())
-    print("Serving job feed at http://{}:{}/jobs".format(host, port))
+    print("Serving job feed at http://{}:{}/jobs".format(host, port), flush=True)
     server.serve_forever()
 
 

@@ -19,9 +19,21 @@ pytest -q          # 69 tests: original 3 + edge cases + HTTP
 ## Run the API
 
 ```bash
-python -m jobfeed.server            # http://127.0.0.1:8000
-HOST=0.0.0.0 PORT=10000 python -m jobfeed.server   # for deployment
+python -m jobfeed.server            # http://127.0.0.1:8000  (or: python main.py)
 ```
+
+When `PORT` is set (as on Railway), the server binds `0.0.0.0:$PORT`. `HOST` overrides the bind address.
+
+## Deploy on Railway
+
+No config needed: Railway's builder (Railpack) detects Python from `requirements.txt` and runs `python main.py`.
+
+1. Push this repo to GitHub.
+2. Railway → **New Project** → **Deploy from GitHub repo** → pick the repo.
+3. Service → **Settings** → **Networking** → **Generate Domain**.
+4. Open `https://<your-app>.up.railway.app/jobs?city=Pune&q=analyst`.
+
+CLI alternative: `npm i -g @railway/cli`, then `railway login`, `railway init`, `railway up`, `railway domain`.
 
 ## Endpoint
 

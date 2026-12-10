@@ -66,7 +66,9 @@ def search(jobs, city=None, role_contains=None, fresher_only=True) -> list[dict]
 ### R3: `GET /jobs` in `jobfeed/server.py`
 - `GET /jobs?city=Pune&q=analyst` → `200`, `application/json`, body = `search(jobs, city=city, role_contains=q)`.
 - CORS header `Access-Control-Allow-Origin: *`. Any other path → `404`.
-- `HOST` / `PORT` env vars (default `127.0.0.1:8000`); `load()` finds `data/jobs.json` from any working directory.
+- `PORT` env var (default 8000); when `PORT` is set, bind `0.0.0.0`, else `127.0.0.1`; `HOST` overrides.
+- `main.py` at the root starts the server (Railpack runs it automatically).
+- `load()` finds `data/jobs.json` from any working directory.
 
 ### R4: NOTES.md
 At most 10 lines: what broke, what changed, what was thrown away.
@@ -74,7 +76,7 @@ At most 10 lines: what broke, what changed, what was thrown away.
 ### R5: Delivery
 - `.gitignore` excludes `__pycache__/`, `.venv/`, `.pytest_cache/`, editor folders.
 - `requirements.txt` lists only `pytest`.
-- Public GitHub repo; optional deploy (Render: start `python -m jobfeed.server`, env `HOST=0.0.0.0`).
+- Public GitHub repo; deploy on **Railway** (deploy from GitHub repo, no config file; generate a public domain).
 
 ## Edge cases (test plan)
 Each item must have a test in `tests/test_edge_cases.py` (E1–E5) or `tests/test_server.py` (E6).
