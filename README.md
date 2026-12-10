@@ -1,0 +1,46 @@
+# job-feed-starter
+
+A small Python job feed. `jobfeed/feed.py` cleans `data/jobs.json` (325 fictional posts) into a fresher-only feed
+and exposes a search API. This repo does the **backend track** of the task (see `SPEC.md`).
+
+## Setup
+
+```bash
+pip install -r requirements.txt
+pytest -q          # 69 tests: original 3 + edge cases + HTTP
+```
+
+| File | Covers |
+|------|--------|
+| `tests/test_feed.py` | The 3 original tests (unchanged) |
+| `tests/test_edge_cases.py` | `min_years`, `is_fresher`, `normalize_city`, `dedupe`, `fresher_feed`, `search` edge cases |
+| `tests/test_server.py` | `GET /jobs` against a live server: filters, encoding, empty params, 404s |
+
+## Run the API
+
+```bash
+python -m jobfeed.server            # http://127.0.0.1:8000
+HOST=0.0.0.0 PORT=10000 python -m jobfeed.server   # for deployment
+```
+
+## Endpoint
+
+`GET /jobs` returns a JSON array, newest first. Only fresher jobs (0–1 years accepted) are included.
+
+| Param  | Meaning                                    | Example          |
+|--------|--------------------------------------------|------------------|
+| `city` | City, alias-aware and case-insensitive     | `Pune`, `bangalore` |
+| `q`    | Substring of job title, case-insensitive   | `analyst`        |
+
+```
+http://127.0.0.1:8000/jobs
+http://127.0.0.1:8000/jobs?city=Pune&q=analyst
+http://127.0.0.1:8000/jobs?city=bangalore
+```
+
+## Use from Python
+
+```python
+from jobfeed.feed import load, search
+search(load(), city="Pune", role_contains="analyst")
+```
