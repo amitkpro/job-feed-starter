@@ -59,7 +59,15 @@ def test_jobs_has_cors_header(base_url):
     assert get(base_url + "/jobs")[1]["Access-Control-Allow-Origin"] == "*"
 
 
-@pytest.mark.parametrize("path", ["/", "/job", "/jobs/extra"])
+def test_home_page_describes_the_api(base_url):
+    with urlopen(base_url + "/") as r:
+        html = r.read().decode("utf-8")
+        assert r.status == 200
+        assert r.headers["Content-Type"].startswith("text/html")
+    assert "/jobs?city=Pune&amp;q=analyst" in html
+
+
+@pytest.mark.parametrize("path", ["/job", "/jobs/extra", "/hello"])
 def test_unknown_paths_return_404(base_url, path):
     with pytest.raises(HTTPError) as e:
         urlopen(base_url + path)

@@ -7,14 +7,14 @@ and exposes a search API. This repo does the **backend track** of the task (see 
 
 ```bash
 pip install -r requirements.txt
-pytest -q          # 69 tests: original 3 + edge cases + HTTP
+pytest -q          # 70 tests: original 3 + edge cases + HTTP
 ```
 
 | File | Covers |
 |------|--------|
 | `tests/test_feed.py` | The 3 original tests (unchanged) |
 | `tests/test_edge_cases.py` | `min_years`, `is_fresher`, `normalize_city`, `dedupe`, `fresher_feed`, `search` edge cases |
-| `tests/test_server.py` | `GET /jobs` against a live server: filters, encoding, empty params, 404s |
+| `tests/test_server.py` | `GET /` and `GET /jobs` against a live server: filters, encoding, empty params, 404s |
 
 ## Run the API
 
@@ -36,6 +36,8 @@ No config needed: Railway's builder (Railpack) detects Python from `requirements
 CLI alternative: `npm i -g @railway/cli`, then `railway login`, `railway init`, `railway up`, `railway domain`.
 
 ## Endpoint
+
+`GET /` shows a short HTML page describing the API with example links.
 
 `GET /jobs` returns a JSON array, newest first. Only fresher jobs (0–1 years accepted) are included.
 

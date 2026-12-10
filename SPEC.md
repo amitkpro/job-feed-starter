@@ -65,6 +65,7 @@ def search(jobs, city=None, role_contains=None, fresher_only=True) -> list[dict]
 
 ### R3: `GET /jobs` in `jobfeed/server.py`
 - `GET /jobs?city=Pune&q=analyst` → `200`, `application/json`, body = `search(jobs, city=city, role_contains=q)`.
+- `GET /` → `200` HTML page describing the API, its parameters and example links.
 - CORS header `Access-Control-Allow-Origin: *`. Any other path → `404`.
 - `PORT` env var (default 8000); when `PORT` is set, bind `0.0.0.0`, else `127.0.0.1`; `HOST` overrides.
 - `main.py` at the root starts the server (Railpack runs it automatically).
@@ -112,7 +113,7 @@ Each item must have a test in `tests/test_edge_cases.py` (E1–E5) or `tests/tes
 **E6 HTTP** (R3)
 - 200 + `application/json` + CORS; newest first.
 - `?city=Pune&q=analyst`; `New%20Delhi` and `new+delhi`; empty `?city=&q=`; unknown city → `[]`.
-- `/`, `/job`, `/jobs/extra` → 404.
+- `/` → 200 HTML with example links; `/job`, `/jobs/extra`, `/hello` → 404.
 
 ## Workflow
 1. **Explore**: read `ISSUE.md`, `jobfeed/`, `tests/`; run `pytest -q` to see the 3 failures.
